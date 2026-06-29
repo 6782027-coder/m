@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F0F2F8"
+    android:layoutDirection="rtl">
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#3F51B5"
+        android:padding="20dp"
+        android:orientation="vertical">
+        <TextView
+            android:text="בפיקוח"
+            android:textColor="#FFFFFF"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+        <TextView
+            android:id="@+id/tvStepIndicator"
+            android:textColor="#C5CAE9"
+            android:textSize="13sp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"/>
+    </LinearLayout>
+
+    <!-- תוכן שלב — גלילה -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="24dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- שלב 0: ברוכים הבאים -->
+            <LinearLayout android:id="@+id/stepWelcome"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+                <TextView
+                    android:text="ברוכים הבאים 👋"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:textColor="#1A1A2E"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"/>
+                <TextView
+                    android:text="אשף זה ידריך אותך בהגדרת בפיקוח בצורה בטוחה.\n\nהאפליקציה לא תחסום שום דבר עד שתסיים את ההגדרה ותלחץ 'הפעל הגנה'.\n\nהשלבים:\n\n① הגדרת מנהל מכשיר (Device Owner) דרך ADB\n② קביעת סיסמת מנהל\n③ הפעלת שירות נגישות\n④ הפעלת ההגנה"
+                    android:textSize="15sp"
+                    android:textColor="#455A64"
+                    android:lineSpacingMultiplier="1.4"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+            </LinearLayout>
+
+            <!-- שלב 1: ADB -->
+            <LinearLayout android:id="@+id/stepAdb"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+                <TextView
+                    android:text="הגדרת מנהל מכשיר"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="#1A1A2E"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"/>
+                <TextView
+                    android:text="כדי שהאפליקציה תוכל לחסום הסרת התקנה ולנהל את המכשיר, יש להגדיר אותה כ-Device Owner דרך ADB.\n\nשלבים:\n1. חבר את המכשיר למחשב בכבל USB\n2. הפעל ניפוי באגים USB בהגדרות המפתחים\n3. הרץ את הפקודה הבאה:"
+                    android:textSize="14sp"
+                    android:textColor="#455A64"
+                    android:lineSpacingMultiplier="1.4"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"/>
+
+                <!-- קופסת פקודה -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="#1A1A2E"
+                    android:padding="14dp"
+                    android:layout_marginBottom="16dp">
+                    <TextView
+                        android:text="adb shell dpm set-device-owner com.bepikuach/.admin.DeviceAdminReceiver"
+                        android:textColor="#80CBC4"
+                        android:textSize="12sp"
+                        android:fontFamily="monospace"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+                </LinearLayout>
+
+                <Button android:id="@+id/btnCheckDeviceOwner"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="בדוק אם הוגדר ✓"
+                    android:backgroundTint="#3F51B5"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginBottom="12dp"/>
+
+                <TextView android:id="@+id/tvDeviceOwnerStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="14sp"
+                    android:gravity="center"
+                    android:padding="8dp"/>
+            </LinearLayout>
+
+            <!-- שלב 2: סיסמה -->
+            <LinearLayout android:id="@+id/stepPassword"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+                <TextView
+                    android:text="קביעת סיסמת מנהל"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="#1A1A2E"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"/>
+                <TextView
+                    android:text="הסיסמה הזו תדרש לפתיחת תפריט הניהול. שמור אותה במקום בטוח."
+                    android:textSize="14sp"
+                    android:textColor="#455A64"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="24dp"/>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="סיסמה (לפחות 4 תווים)"
+                    android:layout_marginBottom="12dp"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/setupPassword"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textPassword"/>
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="אימות סיסמה"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/setupPasswordConfirm"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textPassword"/>
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+
+            <!-- שלב 3: נגישות -->
+            <LinearLayout android:id="@+id/stepAccessibility"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+                <TextView
+                    android:text="הפעלת שירות נגישות"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="#1A1A2E"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"/>
+                <TextView
+                    android:text="שירות הנגישות הוא המנגנון המרכזי לחסימת אפליקציות.\n\n1. לחץ 'פתח הגדרות נגישות'\n2. חפש 'בפיקוח' ברשימה\n3. הפעל את השירות\n4. חזור למסך זה"
+                    android:textSize="14sp"
+                    android:textColor="#455A64"
+                    android:lineSpacingMultiplier="1.4"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="20dp"/>
+
+                <Button android:id="@+id/btnOpenAccessibility"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:text="פתח הגדרות נגישות ←"
+                    android:backgroundTint="#3F51B5"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginBottom="12dp"/>
+
+                <TextView android:id="@+id/tvAccessibilityStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textSize="14sp"
+                    android:gravity="center"
+                    android:padding="8dp"/>
+            </LinearLayout>
+
+            <!-- שלב 4: סיום -->
+            <LinearLayout android:id="@+id/stepDone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:visibility="gone">
+                <TextView
+                    android:text="🎉"
+                    android:textSize="48sp"
+                    android:gravity="center"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"/>
+                <TextView
+                    android:text="הכל מוכן!"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:textColor="#1A1A2E"
+                    android:gravity="center"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"/>
+                <TextView
+                    android:text="לחץ 'הפעל הגנה' כדי לבחור אפליקציות מורשות ולהתחיל."
+                    android:textSize="15sp"
+                    android:textColor="#455A64"
+                    android:gravity="center"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- כפתור המשך -->
+    <Button android:id="@+id/btnNext"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:backgroundTint="#3F51B5"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        android:textStyle="bold"/>
+
+</LinearLayout>
